@@ -62,22 +62,41 @@ const EXPERIENCE = [
 ];
 
 const TECH_STACK = [
-  "Ruby on Rails",
-  "PostgreSQL",
-  "TDD Methodology",
-  "JEST",
-  "RSpec",
-  "JavaScript",
-  "Burp Suite",
-  "OWASP Threat Dragon",
-  "Compliance",
-  "Brakeman",
-  "Railway",
-  "Authentication: BCrypt",
-  "Rack::Attack",
-  "Rack::Cors",
-  "Dotenv",
-  "Github Pages",
+  {
+    group: "AI Agents & Guardrails",
+    items: [
+      "Claude Code",
+      "Agent Skills",
+      "Subagents",
+      "Hooks (PreToolUse)",
+      "Permission Rules (JSON)",
+      "Prompt Injection Testing",
+      "Human in the Loop",
+      "PDF & Word Generation",
+      "Markdown",
+      "Node.js",
+    ],
+  },
+  {
+    group: "Web Development",
+    items: ["Ruby on Rails", "PostgreSQL", "JavaScript", "Dotenv", "Railway", "GitHub Pages"],
+  },
+  {
+    group: "Application Security",
+    items: [
+      "Burp Suite",
+      "OWASP Threat Dragon",
+      "Brakeman",
+      "Authentication: BCrypt",
+      "Rack::Attack",
+      "Rack::Cors",
+      "Compliance",
+    ],
+  },
+  {
+    group: "Testing & CI",
+    items: ["TDD Methodology", "Jest", "RSpec", "GitHub Actions"],
+  },
 ];
 
 const BADGES = [
@@ -970,10 +989,15 @@ export default function Portfolio() {
 
                 {handsTab === "stack" && (
                   <div>
-                    {TECH_STACK.map((t) => (
-                      <span className="pill" key={t}>
-                        {t}
-                      </span>
+                    {TECH_STACK.map((g) => (
+                      <div key={g.group} style={{ marginBottom: 20 }}>
+                        <h3 style={{ margin: "0 0 8px" }}>{g.group}</h3>
+                        {g.items.map((t) => (
+                          <span className="pill" key={t}>
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     ))}
                   </div>
                 )}
