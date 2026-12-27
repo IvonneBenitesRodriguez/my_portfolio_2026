@@ -1,7 +1,9 @@
 import { useState } from "react";
 import owaspSbomImg from "./assets/8-contribucion-mia.png";
 import viennaImg from "./assets/4.png";
-import rediImg from "./assets/event-2.png";
+import codebarImg from "./assets/codebar-munich.jpg";
+import rediImg from "./assets/redi-workshop.jpg";
+import owaspBerlinImg from "./assets/owasp-berlin.jpg";
 
 const NAV_ITEMS = [
   { id: "about", label: "About Me" },
@@ -22,14 +24,18 @@ const LANGUAGES = [
   { lang: "Japanese", level: "JLPT N4" },
 ];
 
-const PROJECTS = [
-    {
+const AI_PROJECTS = [
+  {
     name: "iris-job-agent: securing an AI agent",
     description:
       "Open-source job-search agent built on Claude Code. After attacking my own agent, I built 4 guardrails against indirect prompt injection, data poisoning, tampering and data leakage: rules and a skill in Markdown, permissions in JSON, and a hook in JavaScript. Before the agent writes a file or runs a command, the hook calls my function in sensitive-data.js, which uses a regex to detect a test passport format and blocks the action. Tested with Jest and GitHub Actions.",
     github: "https://github.com/IvonneBenitesRodriguez/iris-job-agent/tree/security-guardrails",
     live: "https://github.com/IvonneBenitesRodriguez/iris-job-agent/blob/security-guardrails/tests/results.md",
+    liveLabel: "Test results",
   },
+];
+
+const PROJECTS = [
   {
     name: "Happy Apple Online Store",
     description:
@@ -191,14 +197,22 @@ const COMMUNITY = [
   {
     title: "OWASP Berlin",
     role: "Speaker · 15 December 2026",
-    description: "Talk: “Securing iris-job-agent: Building Its Guardrails Against Prompt Injection and Data Leakage”. I showed how 4 guardrails help protect the agent and its user from fake job offers, and answered questions from the audience.",
+    description: "Talk: “Securing iris-job-agent: Building Its Guardrails Against Prompt Injection and Data Leakage”. I introduced the agent and then focused on its security: the 4 guardrails I built to help protect it against indirect prompt injection, data poisoning, data leakage and tampering.",
     link: "https://github.com/IvonneBenitesRodriguez/iris-job-agent/tree/security-guardrails",
+    img: owaspBerlinImg,
+    imgFit: "cover",
+    imgPosition: "center",
+    alt: "Ivonne giving her talk on securing iris-job-agent at OWASP Berlin",
   },
   {
     title: "codebar Munich",
-    role: "Coach · 25 November 2026",
-    description: "Live demo of iris-job-agent in a workshop on building an AI agent, followed by questions from the participants.",
+    role: "Speaker · Live demo · 25 November 2026",
+    description: "The first public presentation of iris-job-agent. I showed how it works and the skills I wrote, including how users get their CV and cover letter as PDFs in their own colors and style, and answered questions from the participants.",
     link: "https://github.com/IvonneBenitesRodriguez/iris-job-agent",
+    img: codebarImg,
+    imgFit: "cover",
+    imgPosition: "center",
+    alt: "Ivonne giving a live demo of iris-job-agent at codebar Munich",
   },
   {
     title: "ReDI School Berlin",
@@ -210,9 +224,9 @@ const COMMUNITY = [
       { label: "Cyber-Check for Teens", url: "https://ivonnebenitesrodriguez.github.io/cyber-check-teens/" },
     ],
     img: rediImg,
-    imgFit: "contain",
-    imgPosition: "center 45%",
-    alt: "ReDI School Berlin workshop",
+    imgFit: "cover",
+    imgPosition: "center",
+    alt: "Ivonne explaining how to stay safe from malware at a ReDI School Berlin workshop",
   },
 ];
 
@@ -483,7 +497,11 @@ const CSS = `
   @media (min-width: 768px) {
     p.body-text {
       text-align: justify;
-      hyphens: auto;
+      hyphens: manual;
+      text-wrap: pretty;
+    }
+    .project-card p.body-text {
+      text-align: left;
     }
   }
 
@@ -759,7 +777,7 @@ function WelcomePage({ onEnter }) {
 export default function Portfolio() {
   const [entered, setEntered] = useState(false);
   const [active, setActive] = useState("about");
-  const [handsTab, setHandsTab] = useState("projects");
+  const [handsTab, setHandsTab] = useState("ai");
   const [emailRevealed, setEmailRevealed] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -823,15 +841,21 @@ export default function Portfolio() {
                   STRIDE and PASTA, and I practise penetration testing in hands-on labs.
                 </p>
                 <p className="body-text">
-                  My main project is{" "}
+                  I am curious, and I learn by reading, building and testing. When I wanted to
+                  understand AI agents, I studied the Claude documentation and built my own:{" "}
                   <a className="link-inline" href="https://github.com/IvonneBenitesRodriguez/iris-job-agent/tree/security-guardrails" target="_blank" rel="noreferrer">
                     iris-job-agent
                   </a>
-                  , an AI agent that supports a job search. I wrote its skills: it finds and
-                  checks job offers, tailors the resume and cover letter, translates them,
-                  delivers them as PDFs in the user's own style, and drafts a short LinkedIn
-                  message to the contact person. The user always decides. I then secured it with
-                  4 guardrails and presented it at codebar Munich and OWASP Berlin.
+                  , which supports a job search. I wrote its skills: it finds and checks job
+                  offers, tailors the resume and cover letter, translates them, and delivers
+                  them as PDFs in the user's own style. The user always decides. I gave a live demo
+                  of it at codebar Munich.
+                </p>
+                <p className="body-text">
+                  Then I wanted to know how it could be attacked. I combined what I had learned
+                  about attacks in my master's with further reading on how to secure agents,
+                  attacked my own agent, and built 4 guardrails to help protect it, which I
+                  presented at OWASP Berlin.
                 </p>
                 <p className="body-text">
                   I also review an OWASP SBOM/VEX project and write about chip security and the
@@ -844,7 +868,7 @@ export default function Portfolio() {
                   online.
                 </p>
 
-                  <div className="eyebrow" style={{ marginBottom: 16 }}>Research</div>
+                <div className="eyebrow" style={{ marginBottom: 16 }}>Research</div>
                   <p className="body-text">
                     <strong>Penetration Testing Process and Tools – A Review</strong>
                      <br />
@@ -882,9 +906,15 @@ export default function Portfolio() {
 
             {active === "hands-on" && (
               <section>
-                <div className="eyebrow">Web Application Security Projects</div>
+                <div className="eyebrow">AI & Application Security</div>
                 <h2 className="section-title">Hands-on</h2>
                 <div className="tabs">
+                  <button
+                    className={`tab-btn ${handsTab === "ai" ? "active" : ""}`}
+                    onClick={() => setHandsTab("ai")}
+                  >
+                    AI Security Projects
+                  </button>
                   <button
                     className={`tab-btn ${handsTab === "projects" ? "active" : ""}`}
                     onClick={() => setHandsTab("projects")}
@@ -920,8 +950,8 @@ export default function Portfolio() {
                   </button>
                 </div>
 
-                {handsTab === "projects" &&
-                  PROJECTS.map((p) => (
+                {(handsTab === "ai" || handsTab === "projects") &&
+                  (handsTab === "ai" ? AI_PROJECTS : PROJECTS).map((p) => (
                     <div className="project-card" key={p.name}>
                       <h3>{p.name}</h3>
                       <p className="body-text" style={{ marginBottom: 0 }}>
@@ -932,7 +962,7 @@ export default function Portfolio() {
                           ↳ GitHub repo
                         </a>
                         <a href={p.live} target="_blank" rel="noreferrer">
-                          ↳ Live project
+                          ↳ {p.liveLabel || "Live project"}
                         </a>
                       </div>
                     </div>
