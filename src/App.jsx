@@ -23,6 +23,13 @@ const LANGUAGES = [
 ];
 
 const PROJECTS = [
+    {
+    name: "iris-job-agent: securing an AI agent",
+    description:
+      "Open-source job-search agent built on Claude Code. After attacking my own agent, I built 4 guardrails against indirect prompt injection, data poisoning, tampering and data leakage: rules and a skill in Markdown, permissions in JSON, and a hook in JavaScript. Before the agent writes a file or runs a command, the hook calls my function in sensitive-data.js, which uses a regex to detect a test passport format and blocks the action. Tested with Jest and GitHub Actions.",
+    github: "https://github.com/IvonneBenitesRodriguez/iris-job-agent/tree/security-guardrails",
+    live: "https://github.com/IvonneBenitesRodriguez/iris-job-agent/blob/security-guardrails/tests/results.md",
+  },
   {
     name: "Happy Apple Online Store",
     description:
@@ -791,9 +798,16 @@ export default function Portfolio() {
 
                 <div className="eyebrow">Research</div>
                   <p className="body-text">
-                     Co-author, "Penetration Testing: A Comprehensive Guide for Cybersecurity
-                     Practitioners" — in preparation, Discover Computing Journal
-                     (Springer Nature).
+                    <strong>Penetration Testing Process and Tools – A Review</strong>
+                     <br />
+                     Co-author with A. S. Ajayan and J. Newton. Under review at
+                     Discover Computing (Springer Nature).
+                  </p>
+                   <p className="body-text">
+                     A review of 79 sources that guides junior penetration testers
+                     through free and open-source tools for each of the five testing
+                     phases. I designed the methodology, carried out the research and
+                     analysis, and wrote the original draft.
                   </p>
 
                   <div className="collab-note">
