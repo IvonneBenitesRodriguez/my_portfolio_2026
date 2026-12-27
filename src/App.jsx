@@ -15,10 +15,10 @@ const NAV_ITEMS = [
 
 const LANGUAGES = [
   { lang: "Spanish", level: "Native" },
-  { lang: "Italian", level: "C1" },
-  { lang: "French", level: "C1" },
-  { lang: "English", level: "C1" },
+  { lang: "English", level: "C2" },
   { lang: "German", level: "C1" },
+  { lang: "French", level: "B2" },
+  { lang: "Italian", level: "B2" },
   { lang: "Japanese", level: "JLPT N4" },
 ];
 
@@ -189,13 +189,30 @@ const COMMUNITY = [
     imgPosition: "center 70%",
   },
   {
+    title: "OWASP Berlin",
+    role: "Speaker · 15 December 2026",
+    description: "Talk: “Securing iris-job-agent: Building Its Guardrails Against Prompt Injection and Data Leakage”. I showed how 4 guardrails help protect the agent and its user from fake job offers, and answered questions from the audience.",
+    link: "https://github.com/IvonneBenitesRodriguez/iris-job-agent/tree/security-guardrails",
+  },
+  {
+    title: "codebar Munich",
+    role: "Coach · 25 November 2026",
+    description: "Live demo of iris-job-agent in a workshop on building an AI agent, followed by questions from the participants.",
+    link: "https://github.com/IvonneBenitesRodriguez/iris-job-agent",
+  },
+  {
     title: "ReDI School Berlin",
-    role: "Volunteer · Security Awareness Workshop for kids",
-    description: "An interactive website to teach kids how to recognize a fake website.",
-    link: "",
+    role: "Volunteer · Created and co-led 3 workshops for kids and teens",
+    description: "Part of the Digital Citizenship series, which reached 72 students in 2026. I created the content and an interactive website for each workshop: spotting fake websites, how AI learns bias from human data, and cybersecurity basics such as phishing, malware, cyberbullying and cybergrooming.",
+    links: [
+      { label: "Online-Detektive (ages 6–10)", url: "https://ivonnebenitesrodriguez.github.io/online-detective/" },
+      { label: "AI Fair Check (ages 11–13)", url: "https://ivonnebenitesrodriguez.github.io/ai-fair-check/" },
+      { label: "Cyber-Check for Teens", url: "https://ivonnebenitesrodriguez.github.io/cyber-check-teens/" },
+    ],
     img: rediImg,
     imgFit: "contain",
     imgPosition: "center 45%",
+    alt: "ReDI School Berlin workshop",
   },
 ];
 
@@ -781,13 +798,28 @@ export default function Portfolio() {
                 <div className="eyebrow"></div>
                 <h2 className="section-title">About Me</h2>
                 <p className="body-text">
-                 I'm Ivonne Benites Rodriguez. My background blends penetration testing,
-                secure software development, and threat modeling — with an MSc in
-                Cybersecurity (Merit, Thesis: Distinction) from Arden University Berlin.
-               Today, my focus is on AI Security, software supply chain security (SBOM & VEX), chip security under the EU Cyber Resilience Act, 
-               and security awareness: building AI agents, reviewing an OWASP SBOM/VEX project, writing about the CRA, and teaching kids to stay safe online.
-                </p>  
-                  <p className="body-text">
+                  I'm Ivonne Benites Rodriguez, and I work on AI security: I build AI
+                  agents, attack them, and make them safer. I hold an MSc in Cyber Security
+                  (Merit, Thesis: Distinction) from Arden University Berlin, with a background
+                  in penetration testing, secure software development and threat modeling.
+                </p>
+                <p className="body-text">
+                  My main project is{" "}
+                  <a className="link-inline" href="https://github.com/IvonneBenitesRodriguez/iris-job-agent/tree/security-guardrails" target="_blank" rel="noreferrer">
+                    iris-job-agent
+                  </a>
+                  , an AI agent that supports a job search. I wrote its skills: it finds and
+                  checks job offers, tailors the resume and cover letter, translates them,
+                  delivers them as PDFs in the user's own style, and drafts a short LinkedIn
+                  message to the contact person. The user always decides. I then secured it with
+                  4 guardrails and presented it at codebar Munich and OWASP Berlin.
+                </p>
+                <p className="body-text">
+                  I also review an OWASP SBOM/VEX project, write about chip security and the EU
+                  Cyber Resilience Act, and create workshops that teach children to stay safe
+                  online.
+                </p>
+                <p className="body-text">
                   I'm also the founder of{" "}
                   <a className="link-inline" href="https://casayllika.com" target="_blank" rel="noreferrer">
                     Casa Yllika
@@ -811,8 +843,8 @@ export default function Portfolio() {
                   </p>
 
                   <div className="collab-note">
-                    Actively looking for entry-level opportunities as a Cybersecurity Analyst,
-                    AppSec, or GRC professional. Also open to collaborating on AppSec tooling,
+                    Interested in research and professional roles in AI security, application
+                    security and GRC. Also open to collaborating on AppSec tooling,
                     threat modeling workshops, digital security education projects, and OWASP
                     community initiatives — reach out via the Contact page.
                   </div>
@@ -1030,6 +1062,15 @@ export default function Portfolio() {
           <p className="body-text" style={{ marginTop: 8, marginBottom: 0 }}>
             {c.description}
           </p>
+        )}
+        {c.links && (
+          <div className="project-links" style={{ flexWrap: "wrap" }}>
+            {c.links.map((l) => (
+              <a key={l.url} href={l.url} target="_blank" rel="noreferrer">
+                ↳ {l.label}
+              </a>
+            ))}
+          </div>
         )}
         {c.link && (
           <div className="project-links">
