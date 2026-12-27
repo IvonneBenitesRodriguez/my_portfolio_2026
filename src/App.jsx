@@ -480,6 +480,13 @@ const CSS = `
     margin: 0 0 16px;
   }
 
+  @media (min-width: 768px) {
+    p.body-text {
+      text-align: justify;
+      hyphens: auto;
+    }
+  }
+
   .pill {
     display: inline-block;
     font-family: 'JetBrains Mono', monospace;
@@ -798,10 +805,22 @@ export default function Portfolio() {
                 <div className="eyebrow"></div>
                 <h2 className="section-title">About Me</h2>
                 <p className="body-text">
-                  I'm Ivonne Benites Rodriguez, and I work on AI security: I build AI
-                  agents, attack them, and make them safer. I hold an MSc in Cyber Security
-                  (Merit, Thesis: Distinction) from Arden University Berlin, with a background
-                  in penetration testing, secure software development and threat modeling.
+                  I'm Ivonne Benites Rodriguez, an entrepreneur and founder who now works on
+                  AI security: I build AI agents, attack them, and make them safer.
+                </p>
+                <p className="body-text">
+                  In 2009 I founded{" "}
+                  <a className="link-inline" href="https://casayllika.com" target="_blank" rel="noreferrer">
+                    Casa Yllika
+                  </a>
+                  , a student residence in Lima, Peru, which I still run today. It taught me
+                  that security has to protect not only users, but also the people who build a
+                  business. That is why I moved into cybersecurity and completed an MSc in
+                  Cyber Security (Merit, Thesis: Distinction) at Arden University Berlin.
+                </p>
+                <p className="body-text">
+                  I have built and tested my own web applications, created threat models with
+                  STRIDE and PASTA, and I practise penetration testing in hands-on labs.
                 </p>
                 <p className="body-text">
                   My main project is{" "}
@@ -815,17 +834,14 @@ export default function Portfolio() {
                   4 guardrails and presented it at codebar Munich and OWASP Berlin.
                 </p>
                 <p className="body-text">
-                  I also review an OWASP SBOM/VEX project, write about chip security and the EU
-                  Cyber Resilience Act, and create workshops that teach children to stay safe
-                  online.
+                  I also review an OWASP SBOM/VEX project and write about chip security and the
+                  EU Cyber Resilience Act.
                 </p>
                 <p className="body-text">
-                  I'm also the founder of{" "}
-                  <a className="link-inline" href="https://casayllika.com" target="_blank" rel="noreferrer">
-                    Casa Yllika
-                  </a>
-                  , a student residence in Lima, Peru, which I've run since 2009, bringing a business
-                  and operations mindset alongside my technical background. 
+                  Giving back to the community matters a lot to me. At ReDI School Berlin, I
+                  created and co-led three security awareness workshops, where children and
+                  teenagers learned to spot fake websites, question AI and protect themselves
+                  online.
                 </p>
 
                 <div className="eyebrow">Research</div>
