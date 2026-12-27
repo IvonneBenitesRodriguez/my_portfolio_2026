@@ -844,7 +844,7 @@ export default function Portfolio() {
                   online.
                 </p>
 
-                <div className="eyebrow">Research</div>
+                  <div className="eyebrow" style={{ marginBottom: 16 }}>Research</div>
                   <p className="body-text">
                     <strong>Penetration Testing Process and Tools – A Review</strong>
                      <br />
